@@ -1,0 +1,17 @@
+services:
+  review:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      DATA_DIR: /data
+      PORT: "3000"
+      COOKIE_SECURE: "0"
+      REVIEW_TOKEN: ${REVIEW_TOKEN:?set REVIEW_TOKEN}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD}
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET}
+    volumes:
+      - review-data:/data
+
+volumes:
+  review-data:

@@ -1,0 +1,21 @@
+{
+  "name": "deepset-woj-ad-review",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "next dev -H 0.0.0.0 -p ${PORT:-3000}",
+    "build": "next build",
+    "start": "node --disable-warning=ExperimentalWarning ./node_modules/next/dist/bin/next start -H 0.0.0.0 -p ${PORT:-3000}",
+    "test": "node --test --test-concurrency=1 --disable-warning=ExperimentalWarning tests/*.test.mjs",
+    "smoke": "node --disable-warning=ExperimentalWarning scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "next": "^15.5.6",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  }
+}
