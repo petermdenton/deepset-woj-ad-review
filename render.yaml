@@ -1,0 +1,34 @@
+# deepset LinkedIn short-cut ad review.
+# Docker web service. SQLite lives on a 5 GB disk mounted at /data.
+# A disk stays on one instance, so deploys pause the service for a few seconds.
+# Render injects PORT. The process listens on 0.0.0.0:$PORT.
+# Comments and sign-offs are not in Postgres.
+# Region is Frankfurt so the service sits near the client. Change it before the
+# first Blueprint sync if Oregon is preferred; region cannot be edited later.
+
+services:
+  - type: web
+    name: deepset-woj-ad-review
+    runtime: docker
+    plan: starter
+    region: frankfurt
+    branch: main
+    healthCheckPath: /api/health
+    numInstances: 1
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: REVIEW_TOKEN
+        generateValue: true
+    disk:
+      name: review-data
+      mountPath: /data
+      sizeGB: 5
