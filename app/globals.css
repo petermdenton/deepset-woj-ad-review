@@ -176,10 +176,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .button, .choice {
   border: 0;
   border-radius: 999px;
-  padding: 10px 16px;
+  padding: 12px 22px;
   background: var(--navy);
   color: white;
   font-weight: 650;
+  line-height: 1.2;
   cursor: pointer;
   text-decoration: none;
   display: inline-flex;
@@ -245,10 +246,19 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   width: 100%;
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 10px 12px;
+  padding: 12px 14px;
   background: #fbfcfe;
 }
-.note-label, .gate-card label, .gate-form label { display: block; font-weight: 700; margin: 12px 0 6px; }
+.note-label, .gate-card label, .gate-form label { display: block; font-weight: 700; margin: 14px 0 8px; }
+.note-label textarea { display: block; margin-top: 8px; }
+.gate-card > .button,
+.gate-form > .button,
+.composer .row,
+.reply-form .row,
+.signoff > .button {
+  margin-top: 20px;
+}
+.signoff .note-label { margin-bottom: 0; }
 .notes ul, .roster { list-style: none; margin: 0; padding: 0; }
 .thread { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; }
 .thread[data-resolved="true"] { background: #f7f9fb; }
