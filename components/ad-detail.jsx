@@ -6,10 +6,18 @@ import { formatTimestamp, formatWhen } from "../lib/format.js";
 import { signoffRoster, statusLabel } from "../lib/status.js";
 import { threadComments } from "../lib/threads.js";
 
+const V1_CUTOFF = "2026-12-19T00:00:00.000Z";
+
+function isV1Item(iso) {
+  return typeof iso === "string" && iso.length > 0 && iso < V1_CUTOFF;
+}
+
 export function AdDetail({ token, ad, reviewers, name, onReview }) {
   const videoRef = useRef(null);
   const copyRef = useRef(null);
   const pendingSeek = useRef(null);
+  const [viewingPrev, setViewingPrev] = useState(false);
+  const activeCut = viewingPrev && ad.previous_version ? ad.previous_version : ad;
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(ad.runtime_s || 20);
   const [playing, setPlaying] = useState(false);
@@ -74,6 +82,17 @@ export function AdDetail({ token, ad, reviewers, name, onReview }) {
     if (!el) return;
     if (el.paused) void el.play().catch(() => undefined);
     else el.pause();
+  }
+
+  function switchVersion(toPrev) {
+    setViewingPrev(toPrev);
+    const el = videoRef.current;
+    if (el) {
+      el.pause();
+      el.currentTime = 0;
+    }
+    setTime(0);
+    setPlaying(false);
   }
 
   function restart() {
@@ -214,13 +233,37 @@ export function AdDetail({ token, ad, reviewers, name, onReview }) {
         <a href={`/r/${encodeURIComponent(token)}`}>All four ads</a>
       </p>
       <header className="detail-head">
-        <p className="eyebrow">
-          {ad.version} · {ad.runtime_s}s
-        </p>
-        <h1>{ad.title}</h1>
-        {ad.review_note ? (
+        <div className="detail-head-row">
+          <div>
+            <p className="eyebrow">
+              {activeCut.version} · {ad.runtime_s}s{viewingPrev ? " · Previous version" : " · Latest"}
+            </p>
+            <h1>{ad.title}</h1>
+          </div>
+          {ad.previous_version ? (
+            <div className="version-switch" role="group" aria-label="Ad version">
+              <button
+                type="button"
+                className={!viewingPrev ? "version-pill active" : "version-pill"}
+                aria-pressed={!viewingPrev}
+                onClick={() => switchVersion(false)}
+              >
+                {ad.version} (Latest)
+              </button>
+              <button
+                type="button"
+                className={viewingPrev ? "version-pill active" : "version-pill"}
+                aria-pressed={viewingPrev}
+                onClick={() => switchVersion(true)}
+              >
+                {ad.previous_version.version} (Previous)
+              </button>
+            </div>
+          ) : null}
+        </div>
+        {activeCut.review_note ? (
           <p className="review-note" data-copy-field="review_note">
-            {ad.review_note}
+            {activeCut.review_note}
           </p>
         ) : null}
       </header>
@@ -228,9 +271,10 @@ export function AdDetail({ token, ad, reviewers, name, onReview }) {
       <div className="stage">
         <div className="player">
           <video
+            key={activeCut.video_url}
             ref={videoRef}
-            src={ad.video_url}
-            poster={ad.poster_url}
+            src={activeCut.video_url}
+            poster={activeCut.poster_url}
             playsInline
             controls
             preload="metadata"
@@ -317,7 +361,7 @@ export function AdDetail({ token, ad, reviewers, name, onReview }) {
       ) : null}
 
       <div ref={copyRef}>
-        <CopyPanels ad={ad} flash={flash} />
+        <CopyPanels ad={activeCut} flash={flash} />
       </div>
 
       <section className="notes">
@@ -376,7 +420,10 @@ export function AdDetail({ token, ad, reviewers, name, onReview }) {
           {roster.map((person) => (
             <li key={person.name} data-status={person.status}>
               <div>
-                <strong>{person.name}</strong>
+                <strong>
+                  {person.name}
+                  {isV1Item(person.updated_at) ? <span className="v1-tag">V1</span> : null}
+                </strong>
                 <span>{statusLabel(person.status)}</span>
               </div>
               {person.note ? <p>{person.note}</p> : null}
@@ -493,7 +540,10 @@ function CommentGroup({ label, comments, replies, activeId, composer, draft, sav
             <article className={activeId === comment.id ? "thread on" : "thread"} data-resolved={comment.resolved ? "true" : "false"}>
               <button type="button" className="thread-open" onClick={() => onOpen(comment)}>
                 <span className="thread-meta">
-                  <strong>{comment.author_name}</strong>
+                  <strong>
+                    {comment.author_name}
+                    {isV1Item(comment.created_at) ? <span className="v1-tag">V1</span> : null}
+                  </strong>
                   <span>
                     {comment.resolved ? <em>Resolved</em> : null}
                     {comment.timestamp_sec != null ? formatTimestamp(comment.timestamp_sec) : formatWhen(comment.created_at)}

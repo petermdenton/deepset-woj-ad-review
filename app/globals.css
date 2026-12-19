@@ -312,3 +312,48 @@ th { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; colo
   html { scroll-behavior: auto; }
   .flash { animation: none; background: #fff4c2; }
 }
+
+.detail-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+.version-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--neutral-bg, #eef2f7);
+  border: 1px solid var(--line);
+}
+.version-pill {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.version-pill.active {
+  background: var(--navy);
+  color: #fff;
+}
+.v1-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--neutral-bg, #eef2f7);
+  color: var(--muted);
+  vertical-align: middle;
+}

@@ -5,98 +5,342 @@
     {
       "id": "manufacturing-v3",
       "title": "Manufacturing",
-      "version": "v3",
+      "version": "V2",
       "runtime_s": 20,
-      "video": "deepset-manufacturing-short-restyle-v3.mp4",
-      "poster": "poster-manufacturing-v3.jpg",
+      "video": "deepset-manufacturing-short-restyle-v4.mp4",
+      "poster": "poster-manufacturing-v4.jpg",
       "cards": [
-        ["600+ people at Bosch", "use an AI assistant built", "with deepset’s Haystack."],
-        ["Sensitive knowledge stays", "under Bosch’s control."],
-        ["Your models,", "your infrastructure,", "with no lock-in."],
-        ["Plus hands-on support", "from the deepset", "engineering team.", "Learn more about the", "Haystack Enterprise Platform."]
+        [
+          "900+ people at Bosch",
+          "use an AI assistant built",
+          "with deepset’s Haystack."
+        ],
+        [
+          "Sensitive knowledge stays",
+          "under Bosch’s control."
+        ],
+        [
+          "Your models,",
+          "your infrastructure,",
+          "with no lock-in."
+        ],
+        [
+          "Plus hands-on support",
+          "from the deepset",
+          "engineering team.",
+          "Learn more about the",
+          "Haystack Enterprise Platform."
+        ]
       ],
       "linkedin": {
-        "intro": "600+ people at Bosch use an AI assistant built with deepset’s Haystack, the open-source framework. For your own plant data and IP, the Haystack Enterprise Platform lets you choose the models and run on infrastructure you control, with no lock-in. deepset’s Forward Deployed Engineers build it with your team.",
+        "intro": "900+ people at Bosch use an AI assistant built with deepset’s Haystack, the open-source framework. For your own plant data and IP, the Haystack Enterprise Platform lets you choose the models and run on infrastructure you control, with no lock-in. deepset’s Forward Deployed Engineers build it with your team.",
         "headline": "Keep plant data and IP on infrastructure you run",
         "headline_alt": "Choose your models. Keep plant IP under your control.",
         "cta": "Learn more",
         "destination_url": "https://www.deepset.ai/haystack-platform?utm_source=linkedin&utm_medium=paid_social&utm_campaign=data-sensitivity-q4&utm_content=manufacturing-short"
       },
-      "review_note": "Card 2 is the settled wording."
+      "review_note": "V2 updates Card 1 to 900+ people at Bosch; Cards 2–4 stay unchanged.",
+      "previous_version": {
+        "version": "V1",
+        "video": "deepset-manufacturing-short-restyle-v3.mp4",
+        "poster": "poster-manufacturing-v3.jpg",
+        "cards": [
+          [
+            "600+ people at Bosch",
+            "use an AI assistant built",
+            "with deepset’s Haystack."
+          ],
+          [
+            "Sensitive knowledge stays",
+            "under Bosch’s control."
+          ],
+          [
+            "Your models,",
+            "your infrastructure,",
+            "with no lock-in."
+          ],
+          [
+            "Plus hands-on support",
+            "from the deepset",
+            "engineering team.",
+            "Learn more about the",
+            "Haystack Enterprise Platform."
+          ]
+        ],
+        "linkedin": {
+          "intro": "600+ people at Bosch use an AI assistant built with deepset’s Haystack, the open-source framework. For your own plant data and IP, the Haystack Enterprise Platform lets you choose the models and run on infrastructure you control, with no lock-in. deepset’s Forward Deployed Engineers build it with your team.",
+          "headline": "Keep plant data and IP on infrastructure you run",
+          "headline_alt": "Choose your models. Keep plant IP under your control.",
+          "cta": "Learn more",
+          "destination_url": "https://www.deepset.ai/haystack-platform?utm_source=linkedin&utm_medium=paid_social&utm_campaign=data-sensitivity-q4&utm_content=manufacturing-short"
+        },
+        "review_note": "Card 2 is the settled wording."
+      }
     },
     {
       "id": "publishing-v2",
       "title": "Publishing",
-      "version": "v2",
+      "version": "V2",
       "runtime_s": 20,
-      "video": "deepset-publishing-short-restyle-v2.mp4",
-      "poster": "poster-publishing-v2.jpg",
+      "video": "deepset-publishing-short-restyle-v3.mp4",
+      "poster": "poster-publishing-v3.jpg",
       "cards": [
-        ["Publisher MANZ exceeded", "its annual revenue target", "within six weeks of", "launching its AI copilot."],
-        ["Built on the Haystack", "Enterprise Platform,", "with cited answers."],
-        ["Your models,", "your infrastructure,", "with no lock-in."],
-        ["Plus hands-on support", "from the deepset", "engineering team.", "Learn more about the", "Haystack Enterprise Platform."]
-      ],
-      "card_note": {
-        "card": 2,
-        "summary": "The video uses the Card 2 line above. These three alternatives were written and not rendered.",
-        "options": [
-          { "text": "MANZ built its AI copilot on the Haystack Enterprise Platform.", "mark": "Recommended" },
-          { "text": "Its answers come with citations users can check against the source." },
-          { "text": "Every answer links to its source documents." }
+        [
+          "Publisher MANZ exceeded",
+          "its annual revenue target",
+          "within six weeks of",
+          "launching its AI copilot",
+          "product to customers."
+        ],
+        [
+          "Built on the Haystack",
+          "Enterprise Platform,",
+          "with cited answers."
+        ],
+        [
+          "Your models,",
+          "your infrastructure,",
+          "with no lock-in."
+        ],
+        [
+          "Plus hands-on support",
+          "from the deepset",
+          "engineering team.",
+          "Learn more about the",
+          "Haystack Enterprise Platform."
         ]
-      },
+      ],
       "linkedin": {
-        "intro": "Publisher MANZ exceeded its annual revenue target within six weeks of launching its AI copilot, built on the Haystack Enterprise Platform. Give readers answers that cite your archive, on infrastructure you run, with the models you choose and no lock-in. deepset’s Forward Deployed Engineers build it with your team.",
+        "intro": "Publisher MANZ exceeded its annual revenue target within six weeks of launching its AI copilot product to customers, built on the Haystack Enterprise Platform. Give readers answers that cite your archive, on infrastructure you run, with the models you choose and no lock-in. deepset’s Forward Deployed Engineers build it with your team.",
         "headline": "Cited answers from your archive, on infrastructure you run",
         "headline_alt": "Publisher MANZ hit its revenue target in six weeks",
         "cta": "Learn more",
         "destination_url": "https://www.deepset.ai/haystack-platform?utm_source=linkedin&utm_medium=paid_social&utm_campaign=data-sensitivity-q4&utm_content=publishing-short"
+      },
+      "review_note": "V2 updates Card 1 to clarify MANZ launched its AI copilot product to customers.",
+      "card_note": {
+        "card": 2,
+        "summary": "The video uses the Card 2 line above. These three alternatives were written and not rendered.",
+        "options": [
+          {
+            "text": "MANZ built its AI copilot on the Haystack Enterprise Platform.",
+            "mark": "Recommended"
+          },
+          {
+            "text": "Its answers come with citations users can check against the source."
+          },
+          {
+            "text": "Every answer links to its source documents."
+          }
+        ]
+      },
+      "previous_version": {
+        "version": "V1",
+        "video": "deepset-publishing-short-restyle-v2.mp4",
+        "poster": "poster-publishing-v2.jpg",
+        "cards": [
+          [
+            "Publisher MANZ exceeded",
+            "its annual revenue target",
+            "within six weeks of",
+            "launching its AI copilot."
+          ],
+          [
+            "Built on the Haystack",
+            "Enterprise Platform,",
+            "with cited answers."
+          ],
+          [
+            "Your models,",
+            "your infrastructure,",
+            "with no lock-in."
+          ],
+          [
+            "Plus hands-on support",
+            "from the deepset",
+            "engineering team.",
+            "Learn more about the",
+            "Haystack Enterprise Platform."
+          ]
+        ],
+        "linkedin": {
+          "intro": "Publisher MANZ exceeded its annual revenue target within six weeks of launching its AI copilot, built on the Haystack Enterprise Platform. Give readers answers that cite your archive, on infrastructure you run, with the models you choose and no lock-in. deepset’s Forward Deployed Engineers build it with your team.",
+          "headline": "Cited answers from your archive, on infrastructure you run",
+          "headline_alt": "Publisher MANZ hit its revenue target in six weeks",
+          "cta": "Learn more",
+          "destination_url": "https://www.deepset.ai/haystack-platform?utm_source=linkedin&utm_medium=paid_social&utm_campaign=data-sensitivity-q4&utm_content=publishing-short"
+        },
+        "review_note": "",
+        "card_note": {
+          "card": 2,
+          "summary": "The video uses the Card 2 line above. These three alternatives were written and not rendered.",
+          "options": [
+            {
+              "text": "MANZ built its AI copilot on the Haystack Enterprise Platform.",
+              "mark": "Recommended"
+            },
+            {
+              "text": "Its answers come with citations users can check against the source."
+            },
+            {
+              "text": "Every answer links to its source documents."
+            }
+          ]
+        }
       }
     },
     {
       "id": "pharma-v2",
       "title": "Pharma",
-      "version": "v2",
+      "version": "V2",
       "runtime_s": 20,
-      "video": "deepset-pharma-short-restyle-v2.mp4",
-      "poster": "poster-pharma-v2.jpg",
+      "video": "deepset-pharma-short-restyle-v3.mp4",
+      "poster": "poster-pharma-v3.jpg",
       "cards": [
-        ["Enterprises and public", "institutions already", "run AI on the Haystack", "Enterprise Platform."],
-        ["Your R&D data and IP stay", "on infrastructure you run."],
-        ["Your models,", "your infrastructure,", "with no lock-in."],
-        ["Plus hands-on support", "from the deepset", "engineering team.", "Learn more about the", "Haystack Enterprise Platform."]
+        [
+          "Accelerate regulatory and",
+          "medical writing with AI",
+          "grounded in your own",
+          "scientific evidence."
+        ],
+        [
+          "Keep your R&D data and IP",
+          "under your control."
+        ],
+        [
+          "Run the models and",
+          "infrastructure you choose,",
+          "with no lock-in."
+        ],
+        [
+          "Forward Deployed",
+          "Engineers from deepset",
+          "build alongside your team.",
+          "Learn more about the",
+          "Haystack Enterprise Platform."
+        ]
       ],
       "linkedin": {
-        "intro": "Enterprises and public institutions already run AI on the Haystack Enterprise Platform. For regulatory and medical writing, keep your R&D data and IP on infrastructure you run, with the models you choose and no lock-in. deepset’s Forward Deployed Engineers build it with your team.",
+        "intro": "Accelerate regulatory and medical writing with AI grounded in your own scientific evidence. With the Haystack Enterprise Platform, keep your R&D data and IP under your control, and run the models and infrastructure you choose with no lock-in. Forward Deployed Engineers from deepset build alongside your team.",
         "headline": "Keep R&D data and IP on infrastructure you run",
         "headline_alt": "AI for regulatory writing, on infrastructure you run",
         "cta": "Learn more",
         "destination_url": "https://www.deepset.ai/haystack-platform?utm_source=linkedin&utm_medium=paid_social&utm_campaign=data-sensitivity-q4&utm_content=pharma-short"
       },
-      "review_note": "Nurture ad, with no named customer."
+      "review_note": "V2 leads with regulatory and medical writing outcomes and highlights Forward Deployed Engineers.",
+      "previous_version": {
+        "version": "V1",
+        "video": "deepset-pharma-short-restyle-v2.mp4",
+        "poster": "poster-pharma-v2.jpg",
+        "cards": [
+          [
+            "Enterprises and public",
+            "institutions already",
+            "run AI on the Haystack",
+            "Enterprise Platform."
+          ],
+          [
+            "Your R&D data and IP stay",
+            "on infrastructure you run."
+          ],
+          [
+            "Your models,",
+            "your infrastructure,",
+            "with no lock-in."
+          ],
+          [
+            "Plus hands-on support",
+            "from the deepset",
+            "engineering team.",
+            "Learn more about the",
+            "Haystack Enterprise Platform."
+          ]
+        ],
+        "linkedin": {
+          "intro": "Enterprises and public institutions already run AI on the Haystack Enterprise Platform. For regulatory and medical writing, keep your R&D data and IP on infrastructure you run, with the models you choose and no lock-in. deepset’s Forward Deployed Engineers build it with your team.",
+          "headline": "Keep R&D data and IP on infrastructure you run",
+          "headline_alt": "AI for regulatory writing, on infrastructure you run",
+          "cta": "Learn more",
+          "destination_url": "https://www.deepset.ai/haystack-platform?utm_source=linkedin&utm_medium=paid_social&utm_campaign=data-sensitivity-q4&utm_content=pharma-short"
+        },
+        "review_note": "Nurture ad, with no named customer."
+      }
     },
     {
       "id": "energy-v2",
       "title": "Energy",
-      "version": "v2",
+      "version": "V2",
       "runtime_s": 20,
-      "video": "deepset-energy-short-restyle-v2.mp4",
-      "poster": "poster-energy-v2.jpg",
+      "video": "deepset-energy-short-restyle-v3.mp4",
+      "poster": "poster-energy-v3.jpg",
       "cards": [
-        ["Trusted by enterprises", "and governments to run", "AI in production."],
-        ["Your grid data stays", "on infrastructure you run."],
-        ["Your models,", "your infrastructure,", "with no lock-in."],
-        ["Plus hands-on support", "from the deepset", "engineering team.", "Learn more about the", "Haystack Enterprise Platform."]
+        [
+          "Bring sovereign AI to",
+          "energy and utilities."
+        ],
+        [
+          "Build and operate AI agents",
+          "that accelerate research,",
+          "regulatory reporting",
+          "and field operations."
+        ],
+        [
+          "Retain control of your data,",
+          "models and infrastructure,",
+          "without vendor lock-in."
+        ],
+        [
+          "Forward Deployed",
+          "Engineers from deepset",
+          "build alongside your team.",
+          "Learn more about the",
+          "Haystack Enterprise Platform."
+        ]
       ],
       "linkedin": {
-        "intro": "Trusted by enterprises and governments to run AI in production. Your grid data stays on infrastructure you run. With the Haystack Enterprise Platform, your technicians’ AI assistant uses the models you choose, with no lock-in. deepset’s Forward Deployed Engineers build it with your team.",
+        "intro": "Bring sovereign AI to energy and utilities. With the Haystack Enterprise Platform, build and operate AI agents that accelerate research, regulatory reporting and field operations while retaining control of your data, models and infrastructure without vendor lock-in. Forward Deployed Engineers from deepset build alongside your team.",
         "headline": "AI for technicians on infrastructure you run",
         "headline_alt": "AI for your technicians that keeps grid data under your control",
         "cta": "Learn more",
         "destination_url": "https://www.deepset.ai/sovereign-ai-for-energy-and-utilities?utm_source=linkedin&utm_medium=paid_social&utm_campaign=data-sensitivity-q4&utm_content=energy-short"
       },
-      "review_note": "Introductory text and headline follow Card 2."
+      "review_note": "V2 leads with sovereign AI, followed by research, regulatory reporting and field operations outcomes.",
+      "previous_version": {
+        "version": "V1",
+        "video": "deepset-energy-short-restyle-v2.mp4",
+        "poster": "poster-energy-v2.jpg",
+        "cards": [
+          [
+            "Trusted by enterprises",
+            "and governments to run",
+            "AI in production."
+          ],
+          [
+            "Your grid data stays",
+            "on infrastructure you run."
+          ],
+          [
+            "Your models,",
+            "your infrastructure,",
+            "with no lock-in."
+          ],
+          [
+            "Plus hands-on support",
+            "from the deepset",
+            "engineering team.",
+            "Learn more about the",
+            "Haystack Enterprise Platform."
+          ]
+        ],
+        "linkedin": {
+          "intro": "Trusted by enterprises and governments to run AI in production. Your grid data stays on infrastructure you run. With the Haystack Enterprise Platform, your technicians’ AI assistant uses the models you choose, with no lock-in. deepset’s Forward Deployed Engineers build it with your team.",
+          "headline": "AI for technicians on infrastructure you run",
+          "headline_alt": "AI for your technicians that keeps grid data under your control",
+          "cta": "Learn more",
+          "destination_url": "https://www.deepset.ai/sovereign-ai-for-energy-and-utilities?utm_source=linkedin&utm_medium=paid_social&utm_campaign=data-sensitivity-q4&utm_content=energy-short"
+        },
+        "review_note": "Introductory text and headline follow Card 2."
+      }
     }
   ]
 }

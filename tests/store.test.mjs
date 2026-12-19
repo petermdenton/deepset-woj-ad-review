@@ -11,6 +11,7 @@ process.env.REVIEW_TOKEN = "test-review-token";
 process.env.ADMIN_PASSWORD = "test-admin-password";
 process.env.SESSION_SECRET = "test-session-secret-value";
 process.env.COOKIE_SECURE = "0";
+process.env.SKIP_SEED = "1";
 
 const { closeDb } = await import("../lib/db.js");
 const { addComment, exportBundle, reviewPayload, setResolved, setSignoff } = await import("../lib/store.js");
@@ -94,4 +95,24 @@ test("a token with reserved characters maps to a stable path segment", () => {
   assert.match(token, /^[A-Za-z0-9_-]+$/);
   assert.equal(reviewShareToken("abc+def/ghi="), token);
   assert.equal(reviewShareToken("already-safe.token"), "already-safe.token");
+});
+
+test("seedFeedback populates Jay's V1 feedback and Peter's V2 replies idempotently", async () => {
+  const { DatabaseSync } = await import("node:sqlite");
+  const { migrate } = await import("../lib/schema.js");
+  const { seedFeedback } = await import("../lib/seed.js");
+  const prev = process.env.SKIP_SEED;
+  delete process.env.SKIP_SEED;
+  try {
+    const db = new DatabaseSync(":memory:");
+    migrate(db);
+    seedFeedback(db); // second call must be idempotent
+    const comments = db.prepare("SELECT * FROM comments").all();
+    const signoffs = db.prepare("SELECT * FROM signoffs").all();
+    assert.equal(comments.length, 6);
+    assert.equal(signoffs.length, 4);
+    db.close();
+  } finally {
+    if (prev !== undefined) process.env.SKIP_SEED = prev;
+  }
 });

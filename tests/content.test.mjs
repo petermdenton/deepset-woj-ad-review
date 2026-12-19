@@ -35,7 +35,27 @@ function scan(label, text) {
   assert.equal(/Enterprise\s*\n\s*Platform/.test(text), false, `${label} breaks Enterprise and Platform across lines`);
 }
 
-test("portal content has the four ads and clean copy", () => {
+function checkCut(label, cut) {
+  const rendered = [
+    cut.title ?? "",
+    cut.review_note ?? "",
+    ...cut.cards.map((lines) => lines.join("\n")),
+    cut.linkedin.intro,
+    cut.linkedin.headline,
+    cut.linkedin.headline_alt ?? "",
+    cut.linkedin.cta,
+    cut.card_note?.summary ?? "",
+    ...(cut.card_note?.options ?? []).map((option) => option.text),
+  ].join("\n");
+  scan(label, rendered);
+  assert.match(rendered, /Haystack Enterprise Platform/);
+  assert.equal(Object.hasOwn(cut.linkedin, "description"), false);
+  assert.equal(/\bDeepset\b/.test(rendered), false);
+  assert.equal(fs.existsSync(path.join(root, "public", "videos", cut.video)), true);
+  assert.equal(fs.existsSync(path.join(root, "public", "posters", cut.poster)), true);
+}
+
+test("portal content has the four V2 ads with V1 history and clean copy", () => {
   const raw = fs.readFileSync(contentFile, "utf8");
   scan("portal_content.json", raw);
   const content = loadContent();
@@ -45,34 +65,26 @@ test("portal content has the four ads and clean copy", () => {
     ["manufacturing-v3", "publishing-v2", "pharma-v2", "energy-v2"],
   );
   for (const ad of content.ads) {
-    const rendered = [
-      ad.title,
-      ad.review_note,
-      ...ad.cards.map((lines) => lines.join("\n")),
-      ad.linkedin.intro,
-      ad.linkedin.headline,
-      ad.linkedin.headline_alt,
-      ad.linkedin.cta,
-      ad.card_note?.summary ?? "",
-      ...(ad.card_note?.options ?? []).map((option) => option.text),
-    ].join("\n");
-    scan(ad.id, rendered);
-    assert.match(rendered, /Haystack Enterprise Platform/);
-    assert.equal(Object.hasOwn(ad.linkedin, "description"), false);
-    assert.equal(/\bDeepset\b/.test(rendered), false);
-    assert.equal(fs.existsSync(path.join(root, "public", "videos", ad.video)), true);
-    assert.equal(fs.existsSync(path.join(root, "public", "posters", ad.poster)), true);
+    assert.equal(ad.version, "V2");
+    checkCut(`${ad.id} V2`, ad);
+    assert.ok(ad.previous_version, `${ad.id} should include previous_version`);
+    assert.equal(ad.previous_version.version, "V1");
+    checkCut(`${ad.id} V1`, ad.previous_version);
   }
 
-  const energy = content.ads.find((ad) => ad.id === "energy-v2");
-  assert.equal(energy.linkedin.headline, "AI for technicians on infrastructure you run");
-  assert.match(energy.linkedin.intro, /Your grid data stays on infrastructure you run\./);
-  assert.deepEqual(energy.cards[1], ["Your grid data stays", "on infrastructure you run."]);
+  const mfg = content.ads.find((ad) => ad.id === "manufacturing-v3");
+  assert.match(mfg.cards[0].join(" "), /900\+ people at Bosch/);
 
-  const publishing = content.ads.find((ad) => ad.id === "publishing-v2");
-  assert.equal(publishing.card_note.options.length, 3);
-  assert.equal(publishing.card_note.options[0].mark, "Recommended");
-  assert.match(publishing.cards[1].join(" "), /Haystack Enterprise Platform/);
+  const pub = content.ads.find((ad) => ad.id === "publishing-v2");
+  assert.match(pub.cards[0].join(" "), /launching its AI copilot product to customers/);
+
+  const pharma = content.ads.find((ad) => ad.id === "pharma-v2");
+  assert.match(pharma.cards[0].join(" "), /Accelerate regulatory and medical writing/);
+  assert.match(pharma.cards[3].join(" "), /Forward Deployed Engineers/);
+
+  const energy = content.ads.find((ad) => ad.id === "energy-v2");
+  assert.match(energy.cards[0].join(" "), /Bring sovereign AI to energy and utilities/);
+  assert.match(energy.cards[3].join(" "), /Forward Deployed Engineers/);
 });
 
 test("client source does not carry blocked terms", () => {
